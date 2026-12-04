@@ -1,0 +1,5 @@
+.carousel-track { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; position: relative; }
+.carousel-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; padding: 2rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--muted); }
+.carousel-slide img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; border-radius: var(--radius); }
+.carousel-controls { display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem; }
+.carousel-controls span { margin-left: auto; font-size: 12px; color: var(--muted-foreground); }

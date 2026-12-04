@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blocks UI — Standalone example</title>
+  <meta name="description" content="Canonical Blocks UI markup and runtime, without AEM or a framework.">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+</head>
+<body>
+  <header><nav aria-label="Example navigation"><a href="#main">Standalone example</a></nav></header>
+  <main id="main">
+    <div><div class="hero" data-loading="eager"><div><div><h1>Ordinary HTML. Real building blocks.</h1><p>This page imports the canonical runtime directly from this checkout.</p><p><a href="#questions">How does it work?</a></p></div></div></div></div>
+    <div id="questions"><h2>One implementation, different environments.</h2><div class="accordion"><div><div>Do I need AEM?</div><div><p>No. The standalone loader discovers and enhances the same block markup.</p></div></div><div><div>Where is the source?</div><div><p>In the repository's blocks directory. This example does not duplicate it.</p></div></div></div></div>
+  </main>
+  <footer><p>Serve the repository root over HTTP, then open examples/standalone/.</p></footer>
+  <script type="module">
+    import { decorateSections, loadEager, loadLazy } from '../../runtime/loader.js';
+    decorateSections(document.querySelector('main'));
+    await loadEager();
+    loadLazy();
+  </script>
+</body>
+</html>

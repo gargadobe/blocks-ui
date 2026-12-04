@@ -1,0 +1,2 @@
+.logo-cloud { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-around; gap: 2rem; padding: 2rem; border-block: 1px solid var(--border); }
+.logo-cloud img { width: 100px; height: 40px; object-fit: contain; }

@@ -1,0 +1,30 @@
+{
+  "name": "@blocks-ui/source",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Beautiful blocks. Native web standards. Your code.",
+  "engines": { "node": ">=22" },
+  "bin": { "blocks-ui": "./packages/cli/index.js" },
+  "scripts": {
+    "dev": "node packages/site/dev.js",
+    "build": "node scripts/build.js",
+    "registry": "node registry/build-registry.js",
+    "lint": "eslint . && stylelint '**/*.css'",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "playwright test",
+    "check": "npm run lint && npm test && npm run build && npm run test:browser"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "^1.56.1",
+    "eslint": "^9.39.0",
+    "globals": "^16.5.0",
+    "happy-dom": "^20.0.10",
+    "highlight.js": "^11.11.1",
+    "marked": "^17.0.1",
+    "stylelint": "^16.25.0",
+    "stylelint-config-standard": "^39.0.1"
+  }
+}

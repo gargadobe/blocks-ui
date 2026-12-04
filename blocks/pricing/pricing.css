@@ -1,0 +1,7 @@
+.pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; }
+.pricing > div { padding: 2rem; border: 1px solid var(--border); border-radius: var(--radius); }
+.pricing > div:nth-child(2) { border-color: var(--ring); background: var(--accent); }
+.pricing h3 { margin-top: 0; }
+.pricing strong { font-size: 2.4rem; letter-spacing: -0.05em; }
+.pricing ul { padding-left: 1.2rem; font-size: 14px; line-height: 2; }
+.pricing a { margin-top: 1rem; }

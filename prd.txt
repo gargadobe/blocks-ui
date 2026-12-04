@@ -1,0 +1,1385 @@
+# Blocks UI — Product Requirements Document
+
+| Attribute | Details |
+|---|---|
+| Product name | Blocks UI (working name) |
+| Version | 1.0 |
+| Status | Proposed |
+| Product type | Open-source UI and website development ecosystem |
+| Distribution | Public GitHub repository |
+| Documentation hosting | GitHub Pages |
+| Target audience | Frontend developers, AEM developers, agencies and open-source contributors |
+| Proposed license | Apache 2.0, subject to approval |
+| Primary technologies | HTML, CSS, JavaScript ES modules |
+| Architectural inspiration | AEM Edge Delivery Services |
+| Developer experience inspiration | shadcn/ui |
+
+---
+
+## 1. Executive summary
+
+Blocks UI is an open-source collection of beautifully designed, accessible, reusable UI components and website blocks built using native web technologies and inspired by Adobe AEM Edge Delivery Services.
+
+Modern UI libraries frequently require developers to adopt specific frontend frameworks, package dependencies, compilation pipelines and component abstractions.
+
+AEM Edge Delivery Services offers an alternative development philosophy based on semantic HTML, CSS, JavaScript, content-driven blocks and progressive enhancement.
+
+However, developers outside the AEM ecosystem do not have a standardized, polished and easily consumable component ecosystem centered around this approach.
+
+Blocks UI aims to bridge this gap.
+
+The project will provide:
+
+- A curated collection of standard EDS-compatible blocks.
+- Reusable UI primitives.
+- A lightweight standalone block runtime.
+- A component registry and installation mechanism.
+- Complete page and website templates.
+- Multi-page website development capabilities.
+- A public documentation and component showcase website hosted on GitHub Pages.
+- Optional AEM EDS integration.
+
+All core components, documentation, examples and tooling will reside in a single GitHub repository.
+
+The project will adopt the copy-and-own philosophy popularized by shadcn/ui, enabling developers to install component source code directly into their projects and customize it without depending on a proprietary component runtime.
+
+## 2. Product vision
+
+Make the HTML-first, content-driven development philosophy of AEM Edge Delivery Services available to every web developer.
+
+### Vision statement
+
+Build beautiful websites with web standards, without framework lock-in.
+
+### Product positioning
+
+Blocks UI is not another JavaScript framework, CMS or proprietary website builder.
+
+It is an open collection of reusable UI implementations, development conventions and lightweight tooling that enables developers to build complete websites using HTML, CSS and JavaScript.
+
+### Core promise
+
+**One block implementation. Any content source. Any website. Any compatible hosting platform.**
+
+### Product tagline
+
+Beautiful blocks. Native web standards. Your code.
+
+## 3. Problem statement
+
+### 3.1 Framework dependency
+
+Many popular component libraries require React, Vue, Angular or another framework.
+
+Developers must adopt a specific ecosystem even when building relatively simple content-driven websites.
+
+### 3.2 Limited discoverability of EDS blocks
+
+EDS blocks are available across documentation, sample repositories and individual projects, but developers may need to manually discover, evaluate, copy and adapt implementations.
+
+There is an opportunity to provide a curated, visually consistent collection with interactive previews, standardized documentation and installation tooling.
+
+### 3.3 Repeated implementation
+
+Developers frequently rebuild common website functionality:
+
+- Navigation.
+- Hero sections.
+- Cards.
+- Accordions.
+- Tabs.
+- Carousels.
+- Forms.
+- Pricing sections.
+- Footers.
+
+This increases development time and introduces inconsistent accessibility and performance behavior.
+
+### 3.4 Limited portability
+
+Components developed for a particular CMS or frontend framework are often difficult to reuse elsewhere.
+
+Blocks UI should enable the same implementation to work across standalone HTML websites and AEM EDS projects.
+
+### 3.5 Component libraries do not solve complete website development
+
+A collection of individual components does not automatically provide:
+
+- Multi-page routing.
+- Shared layouts.
+- Navigation.
+- Content organization.
+- Page metadata.
+- Website generation.
+- Deployment.
+
+Blocks UI should address these requirements through an optional website development toolkit.
+
+## 4. Product goals
+
+### Primary goals
+
+1. Establish a standard collection of reusable EDS-compatible blocks.
+2. Provide a shadcn-style component discovery and installation experience.
+3. Enable developers to use blocks without adopting AEM.
+4. Support complete multi-page website development.
+5. Maintain a single source of truth for block implementations.
+6. Deliver an excellent public documentation experience.
+7. Build an extensible open-source contributor ecosystem.
+
+### Secondary goals
+
+1. Encourage adoption of HTML-first development.
+2. Reduce repetitive frontend development work.
+3. Promote accessible and performance-oriented implementations.
+4. Enable AI coding assistants to discover and compose standard blocks.
+5. Provide a foundation for future visual authoring tools.
+
+### Non-goals
+
+The initial product will not:
+
+- Replace AEM or Edge Delivery Services.
+- Implement a complete enterprise CMS.
+- Recreate Adobe's edge delivery infrastructure.
+- Require React or another frontend framework.
+- Require a proprietary hosting service.
+- Provide backend authentication or database services.
+- Provide a complete e-commerce backend.
+- Implement a production-grade visual website builder in the MVP.
+
+## 5. Target users
+
+### Persona A — AEM developer
+
+Needs reusable, production-oriented blocks that can be copied into an existing EDS project.
+
+Expected workflow:
+
+Browse blocks → preview variants → install or copy source → integrate into AEM → customize.
+
+### Persona B — Vanilla JavaScript developer
+
+Wants to build websites using native browser technologies without adopting a frontend framework.
+
+Expected workflow:
+
+Create project → install blocks → compose HTML pages → build → deploy.
+
+### Persona C — Frontend agency
+
+Needs a reusable foundation for developing multiple client websites with consistent design and behavior.
+
+Expected workflow:
+
+Select website template → customize theme → compose pages → deploy.
+
+### Persona D — Open-source contributor
+
+Wants to contribute new blocks, improve existing implementations or publish website templates.
+
+Expected workflow:
+
+Fork repository → create block → add examples and tests → submit pull request.
+
+### Persona E — AI-assisted developer
+
+Uses GitHub Copilot, ChatGPT, Claude or another coding assistant to generate websites.
+
+Expected workflow:
+
+Describe website requirements → AI discovers available blocks → generates page markup → installs dependencies → builds website.
+
+## 6. Product principles
+
+### HTML-first
+
+HTML is the primary interface between content and components.
+
+### Progressive enhancement
+
+Meaningful content should remain available before JavaScript executes and when enhancement fails.
+
+### Copy-and-own
+
+Developers receive actual source files rather than being restricted to an opaque component package.
+
+### Framework independence
+
+The core library must not depend on React, Vue, Angular or another frontend framework.
+
+### CMS independence
+
+AEM is a first-class integration, not a mandatory dependency.
+
+### Composition over abstraction
+
+Complex pages should be assembled using simple, reusable blocks and primitives.
+
+### Accessibility by default
+
+Keyboard interaction, semantic markup and accessible behavior must be part of the implementation.
+
+### Performance by design
+
+Only the required block implementations should be loaded on a page.
+
+### Open by default
+
+Source code, documentation, examples, schemas and contribution guidelines should be publicly available.
+
+## 7. Product ecosystem
+
+The ecosystem will consist of the following logical modules, maintained in one repository.
+
+| Module | Responsibility | Priority |
+|---|---|---|
+| Blocks UI | Standard blocks and UI primitives | P0 |
+| Blocks Runtime | Standalone block discovery and decoration | P0 |
+| Blocks Registry | Machine-readable component distribution | P0 |
+| Blocks Docs | Public showcase and documentation website | P0 |
+| Blocks Web | Multi-page website development | P0 |
+| Blocks CLI | Installation and project creation | P1 |
+| Blocks Templates | Prebuilt pages and websites | P1 |
+| Blocks AEM | AEM-specific integration and authoring support | P1 |
+| Blocks Studio | Visual website composition | Future |
+| Blocks AI | AI discovery and generation integrations | Future |
+
+## 8. GitHub repository architecture
+
+The entire project should initially be maintained in a single public GitHub repository.
+
+Proposed repository name:
+
+`blocks-ui`
+
+Proposed structure:
+
+```text
+blocks-ui/
+├── .github/
+│   ├── workflows/
+│   │   ├── ci.yml
+│   │   └── deploy-pages.yml
+│   ├── ISSUE_TEMPLATE/
+│   └── PULL_REQUEST_TEMPLATE.md
+│
+├── blocks/
+│   ├── accordion/
+│   │   ├── accordion.js
+│   │   ├── accordion.css
+│   │   ├── accordion.html
+│   │   ├── accordion.test.js
+│   │   ├── registry.json
+│   │   └── README.md
+│   ├── hero/
+│   ├── cards/
+│   ├── columns/
+│   ├── tabs/
+│   ├── carousel/
+│   ├── header/
+│   └── footer/
+│
+├── components/
+│   ├── button/
+│   ├── badge/
+│   ├── input/
+│   ├── dialog/
+│   └── dropdown/
+│
+├── runtime/
+│   ├── loader.js
+│   ├── sections.js
+│   ├── lifecycle.js
+│   └── utils.js
+│
+├── styles/
+│   ├── tokens.css
+│   ├── base.css
+│   └── themes/
+│
+├── registry/
+│   ├── registry.json
+│   ├── schema.json
+│   └── build-registry.js
+│
+├── templates/
+│   ├── pages/
+│   ├── layouts/
+│   └── websites/
+│
+├── packages/
+│   ├── cli/
+│   ├── site/
+│   └── adapter-aem/
+│
+├── docs/
+│   ├── pages/
+│   ├── layouts/
+│   ├── fragments/
+│   └── assets/
+│
+├── examples/
+│   ├── standalone/
+│   ├── multi-page/
+│   └── aem-eds/
+│
+├── tests/
+├── scripts/
+├── package.json
+├── README.md
+├── PRD.md
+├── ARCHITECTURE.md
+├── ROADMAP.md
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── SECURITY.md
+└── LICENSE
+```
+
+### Single source of truth
+
+The root `blocks/` directory is the canonical source of standard block implementations.
+
+The documentation website, examples, registry and templates must reference or consume these implementations.
+
+Do not maintain separate copies of the same block for documentation and standalone usage.
+
+Build processes may generate distributable copies, but these must not become independently maintained implementations.
+
+## 9. GitHub Pages documentation website
+
+### Objective
+
+Create a polished public-facing website similar in developer experience and visual quality to shadcn/ui.
+
+Proposed URL:
+
+`https://<github-organization>.github.io/blocks-ui/`
+
+A custom domain may be introduced later.
+
+The website must be built using Blocks UI itself.
+
+This serves as a real-world demonstration of the ecosystem's capabilities.
+
+### 9.1 Website information architecture
+
+```text
+Home
+├── Documentation
+│   ├── Introduction
+│   ├── Getting Started
+│   ├── Installation
+│   ├── Project Structure
+│   ├── Block Architecture
+│   ├── Creating Blocks
+│   ├── Building Websites
+│   ├── Routing
+│   ├── Layouts
+│   ├── Fragments
+│   ├── Theming
+│   ├── Registry
+│   ├── CLI
+│   ├── AEM Integration
+│   └── Deployment
+│
+├── Components
+│   ├── Button
+│   ├── Badge
+│   ├── Input
+│   ├── Checkbox
+│   ├── Dialog
+│   └── Dropdown
+│
+├── Blocks
+│   ├── Hero
+│   ├── Cards
+│   ├── Columns
+│   ├── Accordion
+│   ├── Tabs
+│   ├── Carousel
+│   ├── Pricing
+│   ├── Header
+│   └── Footer
+│
+├── Examples
+│   ├── Landing Pages
+│   ├── Marketing Websites
+│   ├── Blogs
+│   └── Documentation Sites
+│
+├── Templates
+│   ├── SaaS Website
+│   ├── Portfolio
+│   ├── Blog
+│   └── Documentation
+│
+├── Themes
+├── Playground
+├── Changelog
+└── GitHub
+```
+
+### 9.2 Homepage requirements
+
+The homepage should communicate the value proposition within the first viewport.
+
+Proposed headline:
+
+**Build beautiful websites with web standards.**
+
+Supporting description:
+
+Accessible, customizable UI components and website blocks inspired by AEM Edge Delivery Services. Copy the code, compose your pages and deploy anywhere.
+
+Primary actions:
+
+- Get started.
+- Browse blocks.
+- View on GitHub.
+
+Homepage sections:
+
+1. Hero and product introduction.
+2. Interactive component showcase.
+3. Featured standard blocks.
+4. Complete website examples.
+5. HTML-first architecture explanation.
+6. Standalone and AEM compatibility.
+7. Installation example.
+8. Open-source contribution invitation.
+9. Footer.
+
+### 9.3 Documentation experience
+
+Provide:
+
+- Persistent desktop sidebar.
+- Responsive mobile navigation.
+- Global documentation search.
+- Keyboard-accessible search.
+- Page-level table of contents.
+- Breadcrumbs.
+- Previous and next page navigation.
+- Syntax-highlighted source code.
+- Copy-to-clipboard controls.
+- Light and dark themes.
+- Links to GitHub source files.
+- Edit-this-page links.
+- Version and changelog information.
+
+Documentation should be generated from repository content where practical to minimize duplication.
+
+### 9.4 Block collection page
+
+The block collection is the primary product discovery experience.
+
+Users should be able to:
+
+- Browse all available blocks.
+- Search by name and description.
+- Filter by category.
+- Preview blocks visually.
+- Discover available variants.
+- Identify required dependencies.
+- Open individual block documentation.
+- Copy installation commands.
+- Access source code.
+
+Suggested categories:
+
+- Navigation.
+- Hero.
+- Content.
+- Features.
+- Media.
+- Marketing.
+- Testimonials.
+- Pricing.
+- Forms.
+- Commerce UI.
+- Application UI.
+- Footer.
+
+### 9.5 Individual block documentation page
+
+Every block page must contain:
+
+1. Block name and description.
+2. Interactive preview.
+3. Installation instructions.
+4. HTML source.
+5. JavaScript source.
+6. CSS source.
+7. Available variants.
+8. Authoring structure.
+9. Dependencies.
+10. Accessibility considerations.
+11. Responsive behavior.
+12. AEM usage example.
+13. Link to GitHub source.
+14. Related blocks.
+
+Provide Preview and Code tabs.
+
+Where practical, allow desktop, tablet and mobile preview widths.
+
+Interactive previews must use the actual canonical block implementation rather than a visually similar mockup.
+
+Use isolated preview environments where necessary to prevent CSS conflicts.
+
+### 9.6 GitHub Pages deployment
+
+Use GitHub Actions to build and deploy the documentation website.
+
+Requirements:
+
+- Automatic deployment following successful changes to the main branch.
+- Static HTML output.
+- No server-side runtime dependency.
+- Support for GitHub Pages repository base paths.
+- Direct access to nested documentation URLs.
+- Correct relative or base-path-aware asset URLs.
+- Custom 404 page.
+- Search engine metadata.
+- Sitemap.
+- robots.txt.
+
+Pull requests must pass validation and build checks before merging.
+
+## 10. Standard block collection
+
+### 10.1 MVP standard blocks
+
+| Block | Description | Priority |
+|---|---|---|
+| Header | Responsive website navigation | P0 |
+| Footer | Shared website footer | P0 |
+| Hero | Page introduction and primary CTA | P0 |
+| Cards | Reusable card collections | P0 |
+| Columns | Multi-column content layouts | P0 |
+| Accordion | Collapsible content | P0 |
+| Tabs | Tabbed content panels | P0 |
+| Carousel | Interactive content slides | P0 |
+| CTA | Call-to-action sections | P0 |
+| Pricing | Pricing plans and comparison | P1 |
+| Testimonials | Customer quotes and reviews | P1 |
+| Contact form | Accessible form presentation | P1 |
+| Feature grid | Product feature presentation | P1 |
+| Gallery | Image collection | P1 |
+| Logo cloud | Partner and customer logos | P1 |
+| Breadcrumb | Hierarchical navigation | P1 |
+
+### 10.2 Future blocks
+
+- Video.
+- Search.
+- Article listing.
+- Pagination.
+- Announcement bar.
+- Mega menu.
+- Statistics.
+- Timeline.
+- Comparison table.
+- Product listing.
+- Product details.
+- Shopping cart UI.
+- Authentication UI.
+- Dashboard.
+- Data table.
+- Sidebar.
+- Chat interface.
+
+Backend-dependent blocks must clearly document their integration requirements.
+
+### 10.3 Block variants
+
+Blocks should support meaningful visual and behavioral variants without duplicating implementation files.
+
+Example:
+
+```html
+<div class="hero centered dark">
+```
+
+Hero variants may include:
+
+- Default.
+- Centered.
+- Split.
+- Image background.
+- Minimal.
+- Dark.
+
+Cards variants may include:
+
+- Default.
+- Horizontal.
+- Bordered.
+- Image-first.
+- Compact.
+- Feature grid.
+
+Variants should use predictable CSS classes and documented behavior.
+
+## 11. UI primitive collection
+
+UI primitives are reusable building blocks that can be composed inside content blocks and application interfaces.
+
+| Primitive | Priority |
+|---|---|
+| Button | P0 |
+| Badge | P0 |
+| Input | P0 |
+| Separator | P0 |
+| Card | P0 |
+| Checkbox | P1 |
+| Radio group | P1 |
+| Switch | P1 |
+| Select | P1 |
+| Avatar | P1 |
+| Dialog | P1 |
+| Dropdown menu | P1 |
+| Tooltip | P1 |
+| Alert | P1 |
+| Toast | P2 |
+| Popover | P2 |
+| Command menu | P2 |
+| Skeleton | P2 |
+| Progress | P2 |
+
+Not every primitive should be an independently authorable EDS block.
+
+For example, a button primitive may be used inside a hero, pricing or CTA block.
+
+This distinction is important because nested authorable blocks are not the intended foundation for primitive composition.
+
+## 12. Standard block specification
+
+Every block must follow a predictable folder and file structure.
+
+Example:
+
+```text
+blocks/accordion/
+├── accordion.js
+├── accordion.css
+├── accordion.html
+├── accordion.test.js
+├── registry.json
+└── README.md
+```
+
+### JavaScript contract
+
+```javascript
+export default function decorate(block) {
+  // Progressively enhance authored HTML.
+}
+```
+
+Asynchronous decoration must also be supported.
+
+### HTML contract
+
+```html
+<div class="accordion">
+  <div>
+    <div>What is Blocks UI?</div>
+    <div>
+      An HTML-first component ecosystem.
+    </div>
+  </div>
+
+  <div>
+    <div>Do I need AEM?</div>
+    <div>No. AEM is optional.</div>
+  </div>
+</div>
+```
+
+### CSS contract
+
+```css
+.accordion {
+  color: var(--foreground);
+}
+
+.accordion details {
+  border-bottom: 1px solid var(--border);
+}
+
+.accordion summary {
+  cursor: pointer;
+  padding: 1rem 0;
+}
+```
+
+### Implementation requirements
+
+Every block must:
+
+- Support multiple instances.
+- Use scoped CSS.
+- Preserve authored content.
+- Support responsive layouts.
+- Consume shared design tokens.
+- Handle malformed content gracefully.
+- Avoid unsafe HTML injection.
+- Support keyboard interaction.
+- Respect reduced-motion preferences.
+- Avoid unnecessary dependencies.
+- Avoid mandatory AEM-specific imports.
+- Support repeat-safe decoration where practical.
+
+Block implementations should not assume that they are running on a particular website or CMS.
+
+## 13. Standalone block runtime
+
+### Objective
+
+Allow EDS-compatible blocks to execute on ordinary websites without AEM.
+
+### Functional requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| RT-01 | Discover blocks in page markup | P0 |
+| RT-02 | Identify block names and variants | P0 |
+| RT-03 | Load corresponding JavaScript modules | P0 |
+| RT-04 | Load corresponding CSS files | P0 |
+| RT-05 | Execute decorate functions | P0 |
+| RT-06 | Prevent duplicate resource loading | P0 |
+| RT-07 | Track block loading status | P0 |
+| RT-08 | Support configurable asset base paths | P0 |
+| RT-09 | Handle loading and decoration errors | P0 |
+| RT-10 | Support eager and lazy loading | P0 |
+| RT-11 | Support multiple block instances | P0 |
+| RT-12 | Support dynamic block insertion | P1 |
+| RT-13 | Support lifecycle cleanup | P1 |
+| RT-14 | Provide debugging utilities | P1 |
+
+### Runtime lifecycle
+
+1. Receive authored HTML.
+2. Identify sections.
+3. Identify registered blocks.
+4. Normalize block metadata.
+5. Load critical block resources.
+6. Decorate critical blocks.
+7. Load remaining blocks.
+8. Execute delayed integrations.
+
+### Proposed public API
+
+```javascript
+decorateSections(main);
+decorateBlock(block);
+loadBlock(block);
+loadBlocks(root);
+loadEager(document);
+loadLazy(document);
+loadDelayed(document);
+```
+
+The runtime must avoid treating arbitrary CSS classes as block names. Block discovery should use documented markup conventions and registered block names.
+
+The standalone loader must not be required when the standard AEM EDS loader is already managing the blocks.
+
+## 14. Complete website development
+
+### Objective
+
+Enable developers to build complete multi-page websites using the same blocks showcased on the documentation website.
+
+### Example project
+
+```text
+my-website/
+├── pages/
+│   ├── index.html
+│   ├── about.html
+│   ├── pricing.html
+│   ├── contact.html
+│   ├── products/
+│   │   ├── index.html
+│   │   └── product-a.html
+│   └── blog/
+│       ├── index.html
+│       └── getting-started.md
+├── blocks/
+├── components/
+├── layouts/
+│   ├── default.html
+│   ├── landing.html
+│   └── article.html
+├── fragments/
+│   ├── nav.html
+│   └── footer.html
+├── scripts/
+├── styles/
+├── assets/
+├── blocks.config.json
+└── package.json
+```
+
+### 14.1 File-based routing
+
+| Source file | Public route |
+|---|---|
+| pages/index.html | / |
+| pages/about.html | /about/ |
+| pages/pricing.html | /pricing/ |
+| pages/products/index.html | /products/ |
+| pages/products/product-a.html | /products/product-a/ |
+| pages/blog/getting-started.md | /blog/getting-started/ |
+
+Use directory-based production output for static hosting compatibility.
+
+Support standard browser navigation without requiring a client-side router.
+
+### 14.2 Page composition
+
+Pages should contain sections, default content and reusable blocks.
+
+Example:
+
+```html
+<main>
+  <div>
+    <div class="hero centered">
+      <div>
+        <div>
+          <h1>Build with Blocks UI</h1>
+          <p>Beautiful websites using web standards.</p>
+          <p><a href="/pricing/">Get started</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <h2>Our features</h2>
+
+    <div class="cards">
+      <div>
+        <div>
+          <h3>Fast</h3>
+          <p>Performance-first architecture.</p>
+        </div>
+      </div>
+
+      <div>
+        <div>
+          <h3>Flexible</h3>
+          <p>Own every component.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+```
+
+Developers should not need to manually import every block on each page.
+
+### 14.3 Shared layouts
+
+Support:
+
+- Default website layout.
+- Landing page layout.
+- Article layout.
+- Documentation layout.
+- Custom layouts.
+
+Layouts should define common HTML document structure, metadata, shared styles, scripts and content insertion points.
+
+### 14.4 Shared fragments
+
+Support reusable content fragments for:
+
+- Navigation.
+- Footer.
+- Announcement bar.
+- Shared CTA.
+- Sidebar.
+- Other repeated content.
+
+Updating a shared fragment should update all relevant pages when the website is regenerated.
+
+### 14.5 Page metadata
+
+Support:
+
+- Page title.
+- Description.
+- Canonical URL.
+- Open Graph metadata.
+- Social sharing image.
+- Robots directives.
+- Language.
+- Layout selection.
+
+### 14.6 Content formats
+
+MVP:
+
+- HTML.
+- Markdown with front matter.
+
+Future:
+
+- External CMS content.
+- Document-based content sources.
+- Remote HTML endpoints.
+- Structured content adapters.
+
+All content formats must normalize into the same block markup contract.
+
+### 14.7 Development server
+
+Provide:
+
+- Local development server.
+- File watching.
+- Live reload.
+- File-based routing.
+- Layout and fragment composition.
+- Useful error messages.
+- Static asset serving.
+- Custom 404 behavior.
+
+### 14.8 Static production build
+
+Generate complete HTML documents and static assets.
+
+```text
+dist/
+├── index.html
+├── about/index.html
+├── pricing/index.html
+├── contact/index.html
+├── products/index.html
+├── products/product-a/index.html
+├── blocks/
+├── components/
+├── scripts/
+├── styles/
+├── assets/
+├── sitemap.xml
+├── robots.txt
+└── 404.html
+```
+
+The output must run on GitHub Pages, Netlify, Cloudflare Pages and compatible static web servers.
+
+No Node.js application server should be required after the production build.
+
+## 15. Component registry
+
+### Objective
+
+Provide a machine-readable collection of blocks, primitives, themes, pages and website templates.
+
+The registry will be generated from canonical repository source files and published alongside the GitHub Pages website.
+
+### Proposed registry endpoints
+
+```text
+/r/registry.json
+/r/accordion.json
+/r/hero.json
+/r/cards.json
+/r/button.json
+/r/page-pricing.json
+/r/site-saas.json
+```
+
+These are static JSON files, not dynamic API endpoints.
+
+### Registry item requirements
+
+Each item must contain:
+
+- Unique name.
+- Title.
+- Description.
+- Type.
+- Version.
+- Category.
+- Source files and contents.
+- Target installation paths.
+- Registry dependencies.
+- Optional npm dependencies.
+- Supported variants.
+- Example markup.
+- Documentation URL.
+- Source URL.
+- Compatibility information.
+
+Example:
+
+```json
+{
+  "name": "accordion",
+  "type": "registry:block",
+  "title": "Accordion",
+  "description": "Accessible collapsible content.",
+  "version": "1.0.0",
+  "registryDependencies": [],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "blocks/accordion/accordion.js",
+      "type": "registry:file",
+      "target": "blocks/accordion/accordion.js"
+    },
+    {
+      "path": "blocks/accordion/accordion.css",
+      "type": "registry:file",
+      "target": "blocks/accordion/accordion.css"
+    }
+  ]
+}
+```
+
+The final schema should be validated against existing shadcn registry capabilities before introducing a custom format.
+
+### Registry generation
+
+The registry build must:
+
+1. Scan canonical block and component directories.
+2. Read metadata.
+3. Validate required files.
+4. Resolve dependencies.
+5. Detect invalid or circular dependencies.
+6. Generate distributable JSON containing source content.
+7. Publish generated registry artifacts with the documentation website.
+
+Registry artifacts should not be manually maintained copies of component source files.
+
+## 16. Installation experience
+
+Support three installation methods.
+
+### Method A — Manual copy
+
+Users can copy HTML, CSS and JavaScript directly from the documentation website.
+
+This must work without npm.
+
+### Method B — GitHub source
+
+Users can access or download source files from the public GitHub repository.
+
+### Method C — CLI
+
+Provide a shadcn-inspired installation experience.
+
+Proposed commands:
+
+```bash
+npx blocks-ui init
+npx blocks-ui add accordion
+npx blocks-ui add hero
+npx blocks-ui add cards
+```
+
+Complete website creation:
+
+```bash
+npx blocks-ui create my-website
+cd my-website
+npm run dev
+```
+
+Page creation:
+
+```bash
+npx blocks-ui page create about
+npx blocks-ui page create products/enterprise
+```
+
+Template installation:
+
+```bash
+npx blocks-ui add page/pricing
+npx blocks-ui add site/saas
+```
+
+These commands are proposed interfaces and are not currently published packages.
+
+### CLI requirements
+
+- Initialize existing projects.
+- Create standalone website projects.
+- Install source files.
+- Resolve registry dependencies.
+- Support local and remote registries.
+- Validate installation paths.
+- Prevent path traversal.
+- Detect existing files.
+- Avoid silent overwrites.
+- Support dry-run mode.
+- Provide clear installation summaries.
+- Support standalone and AEM targets.
+- Maintain project configuration.
+
+Evaluate reuse of the existing shadcn CLI before implementing a separate CLI.
+
+## 17. Design system and theming
+
+### Objective
+
+Provide a visually consistent, customizable design system without requiring Tailwind CSS.
+
+### Design tokens
+
+Use CSS custom properties.
+
+```css
+:root {
+  --background: #ffffff;
+  --foreground: #09090b;
+
+  --primary: #18181b;
+  --primary-foreground: #ffffff;
+
+  --secondary: #f4f4f5;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+
+  --accent: #f4f4f5;
+  --destructive: #dc2626;
+
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #18181b;
+
+  --radius: 0.5rem;
+}
+```
+
+Provide tokens for:
+
+- Colors.
+- Typography.
+- Spacing.
+- Border radius.
+- Shadows.
+- Container widths.
+- Focus rings.
+- Motion.
+- Layering.
+
+### Theme requirements
+
+- Light theme.
+- Dark theme.
+- System preference detection.
+- Persistent user selection.
+- Custom theme overrides.
+- Accessible color contrast.
+- Minimal global CSS pollution.
+
+### Future theme playground
+
+Allow developers to customize colors, typography, radius and spacing, preview changes and export a CSS token file.
+
+## 18. Page and website templates
+
+Templates should demonstrate how standard blocks can be composed into complete experiences.
+
+### Page templates
+
+- SaaS landing page.
+- About page.
+- Pricing page.
+- Contact page.
+- Product detail page.
+- Blog article.
+- Documentation page.
+- Portfolio page.
+
+### Website templates
+
+| Template | Included pages |
+|---|---|
+| SaaS | Home, features, pricing, about, contact |
+| Portfolio | Home, projects, project details, about, contact |
+| Blog | Home, article listing, articles, about |
+| Documentation | Introduction, guides, components, reference |
+| Business | Home, services, about, testimonials, contact |
+
+Templates must reference standard block implementations.
+
+Installing a template should install missing dependencies without overwriting existing customized files without permission.
+
+## 19. AEM EDS integration
+
+### Objective
+
+Allow AEM developers to reuse standard Blocks UI implementations with minimal adaptation.
+
+### Integration modes
+
+#### Existing AEM project
+
+Install or copy block files into the project's existing `blocks/` directory.
+
+Use the existing AEM block loading mechanism.
+
+#### Standalone project
+
+Use the Blocks UI standalone runtime and website tooling.
+
+#### Optional authoring integration
+
+Provide Universal Editor-compatible component definitions, models and filters for selected blocks where applicable.
+
+### Requirements
+
+- Preserve EDS row-and-column markup conventions.
+- Preserve the default decorate function contract.
+- Avoid mandatory imports from standalone runtime code.
+- Document required design tokens and shared utilities.
+- Provide document-based authoring examples.
+- Provide representative AEM markup fixtures.
+- Maintain one canonical block implementation.
+
+### Compatibility levels
+
+Each block should declare one of the following:
+
+- Standalone verified.
+- EDS markup compatible.
+- EDS boilerplate tested.
+- Live AEM integration verified.
+
+Do not claim live AEM compatibility without actual validation.
+
+### Reference implementation
+
+Maintain an example integration based on the official AEM boilerplate.
+
+Use public documentation as the architectural reference:
+
+- https://www.aem.live/developer/tutorial
+- https://www.aem.live/developer/block-collection
+- https://github.com/adobe/aem-boilerplate
+
+Review upstream licenses and attribution requirements before incorporating external code.
+
+## 20. AI-ready architecture
+
+AI-assisted development should be considered from the beginning, even though advanced AI tooling is outside the MVP.
+
+### MVP requirements
+
+- Machine-readable registry.
+- Predictable component naming.
+- Documented HTML contracts.
+- Component examples.
+- Explicit dependency declarations.
+- Supported variant metadata.
+- Clear installation instructions.
+
+### Proposed AI metadata
+
+```json
+{
+  "name": "hero",
+  "category": "marketing",
+  "purpose": "Introduce a page or product",
+  "variants": [
+    "centered",
+    "split",
+    "minimal"
+  ],
+  "contentFields": [
+    "heading",
+    "description",
+    "image",
+    "primaryAction"
+  ]
+}
+```
+
+AI agents should be able to understand which blocks are available and generate valid page markup using their documented contracts.
+
+### Future capabilities
+
+- llms.txt documentation index.
+- AI-specific component manifests.
+- MCP server.
+- Natural-language website generation.
+- Automatic page composition.
+- Theme generation.
+- Visual editor integration.
+
+## 21. Non-functional requirements
+
+### 21.1 Performance
+
+Targets:
+
+- Lighthouse performance score of at least 95 on representative production pages.
+- LCP at or below 2.5 seconds at the 75th percentile when sufficient field data exists.
+- CLS at or below 0.1.
+- INP at or below 200 milliseconds.
+- Minimal initial JavaScript.
+- No unnecessary block resource loading.
+- Deduplicated CSS and JavaScript requests.
+
+Performance scores are targets, not guarantees. Record actual measurements and test conditions.
+
+### 21.2 Accessibility
+
+Target WCAG 2.2 AA.
+
+Requirements:
+
+- Semantic HTML.
+- Keyboard navigation.
+- Visible focus states.
+- Appropriate contrast.
+- Accessible form labels.
+- Dialog focus management.
+- Accessible tabs and accordions.
+- Reduced-motion support.
+- Meaningful alternative text.
+- Screen reader testing.
+
+### 21.3 Browser support
+
+Support current stable versions of:
+
+- Chrome.
+- Edge.
+- Firefox.
+- Safari.
+- Mobile Safari.
+- Chrome for Android.
+
+Document unsupported browser features and fallback behavior.
+
+### 21.4 Security
+
+- Avoid unsafe HTML injection.
+- Validate registry inputs.
+- Prevent installation path traversal.
+- Prevent accidental file overwrites.
+- Minimize third-party dependencies.
+- Validate remote registry sources.
+- Document trusted versus untrusted content boundaries.
+- Support responsible vulnerability disclosure.
+
+### 21.5 Maintainability
+
+- Consistent naming conventions.
+- Small, focused modules.
+- Documented public APIs.
+- Automated tests.
+- Predictable

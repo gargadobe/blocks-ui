@@ -1,0 +1,4 @@
+.contact-form { max-width: 580px; margin-inline: auto; }
+.contact-form form { display: grid; gap: 1.25rem; }
+.contact-form textarea { min-height: 120px; resize: vertical; }
+.contact-form [role="status"] { font-size: 13px; color: var(--muted-foreground); }

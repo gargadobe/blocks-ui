@@ -1,0 +1,2 @@
+.checkbox { display: flex; align-items: start; gap: 0.7rem; font-size: 14px; }
+.checkbox input { accent-color: var(--primary); width: 17px; height: 17px; margin-top: 3px; }

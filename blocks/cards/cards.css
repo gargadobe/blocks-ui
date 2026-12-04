@@ -1,0 +1,10 @@
+.cards > ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1.2rem; }
+.cards > ul > li { border: 1px solid var(--border); border-radius: var(--radius); overflow: clip; background: var(--background); }
+.cards > ul > li > div { padding: 1.4rem; }
+.cards > ul > li > div:has(img) { padding: 0; }
+.cards img { aspect-ratio: 16 / 10; width: 100%; object-fit: cover; }
+.cards h3 { margin-top: 0; }
+.cards p { color: var(--muted-foreground); font-size: 14px; }
+.cards.compact > ul > li > div { padding: 1rem; }
+.cards.horizontal > ul { grid-template-columns: 1fr; }
+.cards.horizontal li { display: grid; grid-template-columns: 1fr 2fr; }

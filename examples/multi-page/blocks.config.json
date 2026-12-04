@@ -1,0 +1,12 @@
+{
+  "pages": "pages",
+  "layouts": "layouts",
+  "fragments": "fragments",
+  "outDir": "dist",
+  "base": "/examples/multi-page/dist/",
+  "site": {
+    "title": "A small, complete website",
+    "description": "HTML, Markdown, shared fragments, and clean routes.",
+    "lang": "en"
+  }
+}

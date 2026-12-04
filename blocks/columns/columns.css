@@ -1,0 +1,4 @@
+.columns > div { display: grid; grid-template-columns: repeat(var(--columns, 2), minmax(0, 1fr)); gap: 2rem; align-items: center; }
+.columns img { border-radius: var(--radius); }
+
+@media (width < 768px) { .columns > div { grid-template-columns: 1fr; } }

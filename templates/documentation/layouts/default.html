@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ base }}styles/tokens.css">
+  <link rel="stylesheet" href="{{ base }}styles/base.css">
+  <script type="module" src="{{ base }}scripts/blocks.js"></script>
+</head>
+<body>
+  <a href="#main">Skip to content</a>
+  {% include "nav.html" %}
+  <main id="main"><div><article>{{ content }}</article></div></main>
+  {% include "footer.html" %}
+</body>
+</html>
