@@ -54,6 +54,28 @@ loadLazy(document);
 
 The loader only discovers registered block names. Mark critical blocks `data-loading="eager"`. AEM projects should use their existing EDS loader instead.
 
+## AEM CLI Studio integration
+
+The local-content-Studio hackathon checkout of
+[`gargadobe/helix-cli`](https://github.com/gargadobe/helix-cli) can reuse this
+library through **Blocks → Blocks UI → Insert**. It uses the published registry
+by default. To use your current local component source, run `npm run registry`
+here, then start Studio from your AEM site directory:
+
+```bash
+AEM_BLOCKS_UI_PATH=/absolute/path/to/blocks-ui \
+  node /absolute/path/to/helix-cli/index.js up --local --studio \
+  --open '/.aem/cli/studio?path=/'
+```
+
+This installs copy-and-own snapshots of 13 content blocks, calls their original
+decorators through the existing AEM loader, and isolates foundation CSS in shadow
+roots. Existing same-name blocks are never overwritten. Header/footer remain AEM
+fragments, and contact-form is excluded because Studio strips authored forms.
+Installed code and samples can be reused offline; sample photos may need network.
+The pending-license notice is preserved, not replaced with an Apache grant.
+This integration is in the hackathon checkout, not the published AEM CLI release.
+
 ## Included
 
 - 16 canonical blocks: header, footer, hero, cards, columns, accordion, tabs, carousel, CTA, pricing, testimonials, contact form, feature grid, gallery, logo cloud, breadcrumb.
@@ -64,7 +86,7 @@ The loader only discovers registered block names. Mark critical blocks `data-loa
 
 ## Scope and compatibility
 
-This is the initial source release, not every future feature in the [PRD](prd.txt). The supplied PRD ends mid-section 21.5. EDS row-and-column markup and the default decorator contract are preserved; live AEM integration and Universal Editor support are not verified. Forms need your own backend. No backend auth, visual website builder, or npm publication is included.
+This is the initial source release, not every future feature in the [PRD](prd.txt). The supplied PRD ends mid-section 21.5. EDS row-and-column markup and the default decorator contract are preserved. The local AEM CLI adapter has been exercised with 13 blocks in Chromium, Firefox, and WebKit; published EDS deployments and Universal Editor support are not verified. Forms need your own backend. No backend auth, built-in visual website builder, or npm publication is included.
 
 The registry reuses the [shadcn registry schema](https://ui.shadcn.com/docs/registry/registry-item-json). Its `meta` field carries native-web metadata; the small CLI avoids imposing React/Tailwind project assumptions.
 
