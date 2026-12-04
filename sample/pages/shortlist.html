@@ -1,0 +1,11 @@
+---
+title: Your shortlist | Offroute
+description: A little collection of places you want to get to. Save destinations in your browser and export your shortlist without an account.
+---
+<div class="wrap shortlist-page" data-shortlist>
+  <header class="page-heading"><a class="back-link" href="/places/">The places / Your shortlist</a><h1>A little collection<br>of maybes.</h1><p>Good places to come back to. Saved on this browser, just for you.</p></header>
+  <div class="shortlist-tools"><p class="results-count" data-results role="status">Your shortlist is ready to explore.</p><button type="button" class="button-secondary" data-export>Download shortlist <span aria-hidden="true">&darr;</span></button></div>
+  {% include "places.html" %}
+  <div class="empty-state" data-empty hidden><span class="empty-symbol" aria-hidden="true">+</span><h2>Every good trip starts somewhere.</h2><p>Save a place that catches your eye. It will be waiting here when you're ready.</p><a class="button" href="/places/">Find your somewhere <span aria-hidden="true">&nearr;</span></a></div>
+  <p class="practical-note">No account, no tracking, no bookings. Saves use this browser's local storage and do not sync across devices.</p>
+</div>

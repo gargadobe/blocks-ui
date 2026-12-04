@@ -1,0 +1,17 @@
+---
+title: The places | Offroute
+description: Browse four thoughtful starting points for your next slow adventure. Filter by mountains, forests, or lakes and save your favorites.
+image: /assets/highlands.webp
+---
+<div class="wrap directory-page">
+  <header class="page-heading"><a class="back-link" href="/">Home / The places</a><h1>Find your<br>kind of somewhere.</h1><p>A small collection, chosen for the way a place feels.<br>Room to breathe comes as standard.</p></header>
+  <div class="discovery-tools" data-discovery>
+    <div class="landscape-filters" role="group" aria-label="Filter by landscape"><button type="button" data-filter="all" aria-pressed="true">Everywhere</button><button type="button" data-filter="mountains" aria-pressed="false">Mountains</button><button type="button" data-filter="forest" aria-pressed="false">Forest</button><button type="button" data-filter="lakes" aria-pressed="false">Lakes</button></div>
+    <search><label class="visually-hidden" for="place-search">Search places</label><input id="place-search" type="search" name="q" placeholder="A place, a country, a feeling..." autocomplete="off"></search>
+  </div>
+  <p class="results-count" role="status" data-results>4 places to wander</p>
+  {% include "places.html" %}
+  <div class="empty-state" data-empty hidden><h2>No places down this path.</h2><p>Try a different search, or open up the whole collection.</p><button class="button-secondary" type="button" data-reset>Show all places</button></div>
+  <p class="practical-note">A little inspiration, not live travel advice. Check local conditions and access before setting off. Photography is illustrative.</p>
+  {% include "cta.html" %}
+</div>

@@ -6,6 +6,10 @@ Accessible, copy-and-own website blocks built with HTML, CSS, and JavaScript ES 
 
 [Documentation](https://gargadobe.github.io/blocks-ui/) | [Blocks](https://gargadobe.github.io/blocks-ui/blocks/) | [Getting started](https://gargadobe.github.io/blocks-ui/docs/getting-started/)
 
+## Complete sample website
+
+[Offroute](https://gargadobe.github.io/blocks-ui/sample/) is a complete fictional travel publication built using the canonical library. Ten content pages include destination guides, search and landscape filters, a locally saved shortlist with text export, and light/dark/system themes. Source and build notes: [`sample/`](sample/).
+
 ## Develop
 
 Requires Node.js 22 or newer.

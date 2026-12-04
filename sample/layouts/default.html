@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f3">
+  <link rel="icon" href="{{ base }}assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ base }}../styles/tokens.css">
+  <link rel="stylesheet" href="{{ base }}../styles/base.css">
+  <link rel="stylesheet" href="{{ base }}styles/site.css">
+  <script src="{{ base }}scripts/theme.js"></script>
+  <script type="module" src="{{ base }}scripts/site.js"></script>
+</head>
+<body data-base="{{ base }}">
+  <a class="skip-link" href="#content">Skip to content</a>
+  {% include "nav.html" %}
+  <main id="content" tabindex="-1">{{ content }}</main>
+  {% include "footer.html" %}
+  <div class="sample-toast" role="status" hidden></div>
+  <noscript><p class="no-script">All guides are available without JavaScript. Destination filters and your saved shortlist need JavaScript enabled.</p></noscript>
+</body>
+</html>
