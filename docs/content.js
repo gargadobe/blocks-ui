@@ -1,3 +1,5 @@
+import { helloWorldGuide } from './hello-world.js';
+
 export const guides = [
   ['introduction', 'Introduction', 'A simpler foundation for the web.', `
 Blocks UI is an open collection of accessible components and content-driven website blocks. Built with HTML, CSS, and JavaScript. Designed to be copied into your project.
@@ -18,6 +20,8 @@ The documentation previews, standalone examples, and EDS integration all use the
 This is the initial source release. The CLI runs from a repository checkout; no npm package is published. Blocks preserve EDS markup conventions, but a live AEM deployment has not been verified. The PRD proposes Apache 2.0 subject to approval; a distribution license has not yet been granted.
 `],
   ['getting-started', 'Getting started', 'From an empty folder to your first block.', `
+New to Blocks UI? Follow the [Hello World tutorial](../hello-world/) for a complete walkthrough, including a working example and GitHub Pages publishing.
+
 ## Clone the source
 \`\`\`bash
 git clone https://github.com/gargadobe/blocks-ui.git
@@ -26,10 +30,10 @@ npm ci
 \`\`\`
 
 ## Create a website
-Use the source CLI from your checkout. The command creates a multi-page project with shared layouts, fragments, and canonical blocks.
+Use the source CLI from your checkout. The command creates a minimal project with a shared layout, fragments, and canonical blocks.
 \`\`\`bash
-node packages/cli/index.js create ../my-website --template saas
-cd ../my-website
+node packages/cli/index.js create my-website --template hello-world
+cd my-website
 npm install
 npm run dev
 \`\`\`
@@ -52,6 +56,7 @@ Copy a block's HTML, CSS, and JavaScript from its documentation page. Include th
 ## Build and deploy
 Run \`npm run build\` inside the generated website and deploy its \`dist/\` directory. No Node.js server is needed in production.
 `],
+  helloWorldGuide,
   ['installation', 'Installation', 'Copy the source. Own the result.', `
 ## Manual installation
 Open any block page, switch to Code, and copy its HTML, CSS, and JavaScript. Copy \`styles/tokens.css\` and \`styles/base.css\` once per project. Import the block's decorate function or use the standalone loader.
@@ -158,9 +163,9 @@ Check multiple instances, malformed rows, repeat decoration, keyboard access, na
   ['building-websites', 'Building websites', 'Compose pages, not framework layers.', `
 ## Create a project
 \`\`\`bash
-node packages/cli/index.js create ../my-website --template saas
+node packages/cli/index.js create my-website --template saas
 \`\`\`
-Choose \`saas\`, \`portfolio\`, \`blog\`, or \`documentation\`. Each starter composes canonical blocks with shared layouts and navigation.
+Choose \`hello-world\`, \`saas\`, \`portfolio\`, \`blog\`, or \`documentation\`. Start with the [Hello World tutorial](../hello-world/) if this is your first website.
 
 ## Add a page
 Inside the generated project, run the source CLI:
@@ -284,7 +289,7 @@ The package is not published to npm. Use \`node packages/cli/index.js\` from the
 ## Commands
 \`\`\`bash
 node packages/cli/index.js init
-node packages/cli/index.js create ../my-site --template saas
+node packages/cli/index.js create my-site --template saas
 node packages/cli/index.js add accordion
 node packages/cli/index.js add hero --dry-run
 node packages/cli/index.js add tabs --registry ./dist/r

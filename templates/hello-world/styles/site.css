@@ -1,0 +1,17 @@
+.hello-nav, .hello-page, .hello-footer { width: min(760px, calc(100% - 40px)); margin-inline: auto; }
+.hello-nav { padding-block: 24px; border-bottom: 1px solid var(--border); }
+.hello-nav nav { display: flex; flex-wrap: wrap; gap: 24px; }
+.hello-nav a { font-size: 14px; }
+.hello-page { min-height: 65dvh; padding-block: 40px 64px; }
+.hello-page .hero { padding: 32px; }
+.hello-page .hero h1 { margin-top: 0; }
+.hello-page section { margin-top: 24px; }
+.hello-page h2 { font-size: 25px; margin-bottom: 24px; }
+.hello-page p { max-width: 60ch; color: var(--muted-foreground); }
+.hello-page .accordion summary { font-size: 15px; }
+.hello-footer { border-top: 1px solid var(--border); padding-block: 24px; font-size: 13px; color: var(--muted-foreground); }
+
+@media (width < 768px) {
+  .hello-page { padding-block: 24px 40px; }
+  .hello-page .hero { padding: 24px; }
+}

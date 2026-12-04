@@ -6,6 +6,10 @@ Accessible, copy-and-own website blocks built with HTML, CSS, and JavaScript ES 
 
 [Documentation](https://gargadobe.github.io/blocks-ui/) | [Blocks](https://gargadobe.github.io/blocks-ui/blocks/) | [Getting started](https://gargadobe.github.io/blocks-ui/docs/getting-started/)
 
+## Your first website
+
+Follow the [Hello World tutorial](https://gargadobe.github.io/blocks-ui/docs/hello-world/) to create a site, edit a page, add an accordion and a second route, and publish on GitHub Pages. It includes a minimal `hello-world` CLI starter and a [working finished example](https://gargadobe.github.io/blocks-ui/examples/hello-world/).
+
 ## Complete sample website
 
 [Offroute](https://gargadobe.github.io/blocks-ui/sample/) is a complete fictional travel publication built using the canonical library. Ten content pages include destination guides, search and landscape filters, a locally saved shortlist with text export, and light/dark/system themes. Source and build notes: [`sample/`](sample/).
@@ -34,7 +38,7 @@ npm run test:browser
 Copy HTML, CSS, and JavaScript from a block page or use the local source CLI:
 
 ```bash
-node packages/cli/index.js create ../my-website --template saas
+node packages/cli/index.js create my-website --template saas
 node packages/cli/index.js add accordion --registry ./dist/r --dry-run
 ```
 
@@ -55,7 +59,7 @@ The loader only discovers registered block names. Mark critical blocks `data-loa
 - 16 canonical blocks: header, footer, hero, cards, columns, accordion, tabs, carousel, CTA, pricing, testimonials, contact form, feature grid, gallery, logo cloud, breadcrumb.
 - 8 primitives: button, badge, input, separator, card, checkbox, dialog, dropdown.
 - Theme tokens, standalone runtime, shadcn-schema source registry, local CLI, HTML/Markdown site toolkit.
-- SaaS, portfolio, blog, and documentation starters.
+- Hello World, SaaS, portfolio, blog, and documentation starters.
 - Static documentation, searchable reference, isolated source previews, theme exporter, and sandboxed HTML playground.
 
 ## Scope and compatibility

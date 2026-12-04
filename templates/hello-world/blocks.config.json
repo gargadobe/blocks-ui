@@ -1,0 +1,7 @@
+{
+  "base": "/",
+  "site": {
+    "title": "My first Blocks UI site",
+    "description": "A small website made with HTML, CSS, and JavaScript."
+  }
+}

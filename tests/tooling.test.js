@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { buildSite, parseFrontmatter } from '../packages/site/index.js';
 import { createDevServer } from '../packages/site/dev.js';
 import { runCLI } from '../packages/cli/index.js';
+import { helloHome, helloAbout, helloNav, helloTheme } from '../docs/hello-world.js';
 
 const repository = fileURLToPath(new URL('../', import.meta.url));
 
@@ -171,9 +172,9 @@ test('CLI supports HTTP registries and inline shadcn items, but does not follow 
   await assert.rejects(cli(root, ['add', 'hero', '--registry', `${url}/redirect`]), /fetch failed/);
 });
 
-test('CLI safely creates all four portable templates and nested pages from an absolute CLI path', async (t) => {
+test('CLI safely creates all portable templates and nested pages from an absolute CLI path', async (t) => {
   const root = await fixture(t);
-  for (const [template, count] of [['saas', 5], ['portfolio', 5], ['blog', 4], ['documentation', 4]]) {
+  for (const [template, count] of [['hello-world', 1], ['saas', 5], ['portfolio', 5], ['blog', 4], ['documentation', 4]]) {
     await cli(root, ['create', template, '--template', template]);
     const project = path.join(root, template);
     const result = await buildSite({ root: project });
@@ -201,6 +202,42 @@ test('CLI safely creates all four portable templates and nested pages from an ab
   await cli(aem, ['init', '--target', 'aem']);
   assert.equal(await present(aem, 'blocks/hero/hero.js'), true);
   assert.equal(await present(aem, 'runtime/loader.js'), false);
+});
+
+test('Hello World tutorial grows a minimal starter into a portable two-page website', async (t) => {
+  const root = await fixture(t);
+  await cli(root, ['create', 'my-first-site', '--template', 'hello-world']);
+  const project = path.join(root, 'my-first-site');
+  const initial = await buildSite({ root: project });
+  assert.equal(initial.pages, 1);
+  assert.match(await read(project, 'dist/index.html'), /Hello, world!/);
+  assert.doesNotMatch(await read(project, 'dist/index.html'), /href="\/about\/"/);
+  await write(project, 'pages/index.html', helloHome.replace('Hello, world!', 'Hello, Ada!'));
+  await write(project, 'pages/about.html', helloAbout);
+  await write(project, 'fragments/nav.html', helloNav);
+  await write(project, 'styles/site.css', `${await read(project, 'styles/site.css')}\n${helloTheme}`);
+  const config = JSON.parse(await read(project, 'blocks.config.json'));
+  config.site.url = 'https://learner.github.io';
+  await write(project, 'blocks.config.json', config);
+  const dev = await createDevServer({ root: project, port: 0 });
+  try {
+    const home = await (await fetch(dev.url)).text();
+    assert.match(home, /Hello, Ada!/);
+    assert.match(home, /class="accordion bordered"/);
+    assert.match(home, /href="\/about\/"/);
+    const about = await fetch(`${dev.url}/about/`);
+    assert.equal(about.status, 200);
+    assert.match(await about.text(), /About this site/);
+  } finally { await dev.close(); }
+  const result = await buildSite({ root: project, base: '/my-first-site/' });
+  assert.equal(result.pages, 2);
+  const home = await read(project, 'dist/index.html');
+  assert.match(home, /href="\/my-first-site\/about\/"/);
+  assert.match(home, /src="\/my-first-site\/scripts\/blocks.js"/);
+  assert.match(home, /href="https:\/\/learner.github.io\/my-first-site\/"/);
+  assert.match(await read(project, 'dist/about/index.html'), /href="\/my-first-site\/">Back home/);
+  assert.equal(await read(project, 'dist/blocks/accordion/accordion.js'), await read(repository, 'blocks/accordion/accordion.js'));
+  assert.match(await read(project, '.gitignore'), /node_modules\/[\s\S]*dist\//);
 });
 
 test('development server builds initially, serves assets/404, blocks traversal/symlinks and reloads after edits', async (t) => {

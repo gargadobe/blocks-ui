@@ -8,7 +8,7 @@ import { assertSafePath, exists, listFiles, safeRelative } from '../site/index.j
 const repository = fileURLToPath(new URL('../../', import.meta.url));
 const remoteRegistry = 'https://gargadobe.github.io/blocks-ui/r';
 const targets = new Set(['standalone', 'aem']);
-const templateNames = new Set(['saas', 'portfolio', 'blog', 'documentation']);
+const templateNames = new Set(['hello-world', 'saas', 'portfolio', 'blog', 'documentation']);
 
 function options(args) {
   const flags = {};
@@ -221,7 +221,7 @@ export async function runCLI(args = process.argv.slice(2), { cwd = process.cwd()
   const { flags, positional } = options(args);
   const [command, ...rest] = positional;
   if (!command || command === 'help') {
-    log('Blocks UI source CLI (Node 22+)\n  init [--target standalone|aem]\n  create <dir> [--template saas|portfolio|blog|documentation]\n  add <name> [--registry URL|path] [--dry-run] [--force] [--target standalone|aem]\n  page create <path>\nRun from a source checkout; no published npm package is required.');
+    log('Blocks UI source CLI (Node 22+)\n  init [--target standalone|aem]\n  create <dir> [--template hello-world|saas|portfolio|blog|documentation]\n  add <name> [--registry URL|path] [--dry-run] [--force] [--target standalone|aem]\n  page create <path>\nRun from a source checkout; no published npm package is required.');
     return;
   }
   const configPath = await assertSafePath(cwd, 'blocks.config.json');
